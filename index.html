@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESS Electron Saudi Services Ltd. — Full DTR System</title>
+  <style>
+    :root { --navy:#0f2942; --blue:#1d4ed8; --bg:#eef2f6; --card:#fff; --line:#cbd5e1; --text:#0f172a; --muted:#475569; --ok:#15803d; --warn:#b45309; --retro:#6d28d9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:var(--text); }
+    header { background:var(--navy); color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:16px; }
+    header small { color:#cbd5e1; display:block; font-size:12px; }
+    .hdr-right { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .badge-pill { background:rgba(255,255,255,.14); padding:5px 10px; border-radius:999px; font-size:12px; }
+    .wrap { max-width:1360px; margin:14px auto; padding:0 12px 36px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; margin-bottom:12px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+    label { display:block; font-size:12px; font-weight:700; color:var(--muted); margin-bottom:4px; }
+    input,select,textarea { width:100%; padding:7px 8px; border:1px solid #94a3b8; border-radius:6px; font-size:13px; background:#fff; }
+    textarea { min-height:64px; resize:vertical; }
+    button { padding:7px 12px; border:0; border-radius:6px; background:var(--navy); color:#fff; font-weight:700; font-size:12px; cursor:pointer; }
+    button.sec { background:#475569; } button.blue { background:var(--blue); } button.ok { background:var(--ok); } button.warn { background:var(--warn); } button.retro { background:var(--retro); }
+    .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+    .tab { background:#e2e8f0; color:var(--text); } .tab.active { background:var(--navy); color:#fff; }
+    .chips-scroll { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-top:8px; }
+    .chips-scroll button { white-space:nowrap; flex:0 0 auto; }
+    .boxes { display:grid; grid-template-columns:repeat(auto-fill,minmax(225px,1fr)); gap:7px; margin-top:10px; }
+    .box { border:1px solid var(--line); border-radius:7px; padding:6px; background:#f8fafc; }
+    .box.wo-alert { border-color:#dc2626; background:#fef2f2; }
+    .box .b-lbl { display:flex; justify-content:space-between; align-items:center; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px; gap:4px; }
+    .box .row2 { display:grid; grid-template-columns:1.2fr .65fr .65fr; gap:4px; }
+    .box .row3 { display:grid; grid-template-columns:1fr 1.1fr .7fr; gap:4px; }
+    .wo-chk { display:inline-flex; align-items:center; gap:3px; font-size:10px; color:#0f2942; cursor:pointer; }
+    .wo-chk input { width:auto; margin:0; }
+    .rm-btn { background:#dc2626; padding:2px 7px; font-size:11px; border-radius:4px; }
+    .edit-btn { background:#0284c7; padding:2px 7px; font-size:11px; border-radius:4px; }
+    .proj-chip { display:inline-flex; align-items:center; gap:4px; background:#e2e8f0; border-radius:6px; padding:3px 7px; margin:2px; font-size:11px; }
+    .proj-chip button { padding:1px 5px; font-size:10px; }
+    .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; margin-top:10px; }
+    .kpi { border:1px solid var(--line); border-radius:8px; padding:9px; background:#f8fafc; }
+    .kpi span { font-size:11px; color:var(--muted); display:block; } .kpi strong { font-size:17px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+    th,td { border:1px solid #94a3b8; padding:5px 6px; text-align:left; vertical-align:top; }
+    th { background:#e2e8f0; }
+    .stage { display:inline-block; padding:2px 7px; border-radius:999px; font-size:10px; font-weight:700; background:#e2e8f0; }
+    .stage.LOCKED { background:#334155; color:#fff; }
+    .code-r { color:var(--retro); font-weight:700; }
+    .actions { display:flex; gap:5px; flex-wrap:wrap; }
+    .hidden { display:none !important; }
+    .msg { padding:8px 10px; border-radius:6px; background:#eff6ff; border:1px solid #93c5fd; font-size:12px; margin-bottom:10px; }
+    .alert-bar { padding:8px 10px; border-radius:6px; background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; font-size:12px; font-weight:700; margin-top:8px; }
+    .print-sheet { display:none; }
+    @media print {
+      body { background:#fff; }
+      header,.wrap>.no-print { display:none !important; }
+      .print-sheet { display:block !important; }
+      @page { size:A4 portrait; margin:5mm; }
+      .a4-box { border:1px solid #000; padding:6px; page-break-after:always; }
+      .a4-box:last-child { page-break-after:auto; }
+      .a4-hdr { display:flex; justify-content:space-between; font-size:9px; border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:4px; }
+      .a4-table { width:100%; border-collapse:collapse; font-size:7.2px; table-layout:fixed; }
+      .a4-table th,.a4-table td { border:1px solid #000; padding:1.5px 2px; text-align:center; word-wrap:break-word; }
+      .a4-ftr { margin-top:4px; font-size:8px; display:flex; justify-content:space-between; gap:8px; }
+      .a4-note { margin-top:3px; border:1px solid #000; padding:3px 5px; font-size:7.8px; }
+      .a4-signs { margin-top:12px; display:grid; grid-template-columns:repeat(4,1fr); gap:6px; font-size:7.5px; text-align:center; }
+      .a4-signs div { border-top:1px solid #000; padding-top:2px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ESS Electron Saudi Services Ltd. — Full DTR System</h1>
+    <small>Batch+Password Auth • Max 8h Basic • Max 16h OT • Whole Hours • Period/3-Month View • Lock Status View</small>
+  </div>
+  <div class="hdr-right no-print">
+    <span class="badge-pill" id="sessionInfo">Not Logged In</span>
+    <button class="warn hidden" id="changePassBtn" type="button">Change My Password</button>
+    <button class="sec" id="backupBtn" type="button">Backup JSON</button>
+    <button class="sec" id="restoreTriggerBtn" type="button">Restore JSON</button>
+    <input id="restoreFileInput" type="file" accept=".json" class="hidden" />
+    <button class="sec" id="logoutBtn" type="button">Switch / Logout</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="statusMsg" class="msg no-print hidden"></div>
+
+  <div class="card no-print" id="loginCard">
+    <h3>Login (Batch / Badge No. + Password — Dept & Role Auto-Resolved)</h3>
+    <div class="grid">
+      <div><label>Batch / Badge No. (User ID)</label><input id="loginBadge" value="5134" placeholder="Enter Batch #" /></div>
+      <div><label>Password</label><input id="loginPass" type="password" placeholder="First login sets your password" /></div>
+      <div style="display:flex;align-items:flex-end;"><button class="blue" id="loginBtn" type="button" style="width:100%;">Login / Set Password</button></div>
+    </div>
+    <small style="display:block;margin-top:8px;color:#475569;">
+      First time with a passwordless batch? Enter your desired password to set it. Forgotten/wrong password must be reset by Supervisor (own dept), Coordinator, Operation Clerk, or Admin.
+    </small>
+  </div>
+
+  <div id="appShell" class="no-print hidden">
+    <div class="tabs">
+      <button class="tab active" data-tab="entryTab" id="entryTabBtn" type="button">Unlimited Project Entry</button>
+      <button class="tab" data-tab="retroTab" id="retroTabBtn" type="button">Revised / Retro (R) OT</button>
+      <button class="tab" data-tab="queueTab" type="button">Timesheet & Lock</button>
+      <button class="tab" data-tab="transportTab" type="button">Transport Timesheet (View)</button>
+      <button class="tab" data-tab="empTab" id="empTabBtn" type="button">Employees & Password Reset</button>
+      <button class="tab" data-tab="analysisTab" id="analysisTabBtn" type="button">8-Dept Projects, W/O & Notes</button>
+      <button class="tab" data-tab="reportTab" type="button">Monthly A4, Period & 3-Month</button>
+      <button class="tab" data-tab="auditTab" id="auditTabBtn" type="button">Audit Log</button>
+    </div>
+
+    <section class="card tab-pane" id="entryTab">
+      <h3>Daily Unlimited Project Entry (Proj # | Normal Hours [Max 8h] | Overtime Hours [Max 16h])</h3>
+      <div class="grid">
+        <div><label>Date</label><input id="dtrDate" type="date" /></div>
+        <div><label>Department (Locked to Batch)</label><select id="dtrDept" disabled></select></div>
+        <div><label>Batch / Badge No.</label><input id="dtrBadge" readonly /></div>
+        <div><label>Employee Name</label><input id="dtrName" readonly /></div>
+        <div><label>Client / W/O No. (Manual)</label><input id="dtrWo" placeholder="Enter Client / W/O #" /></div>
+      </div>
+
+      <div id="woAlertBar" class="alert-bar hidden"></div>
+
+      <div style="margin-top:10px;">
+        <label>Department Projects (Number-Wise — Tap to Fill Next Box)</label>
+        <div id="deptQuickChips" class="chips-scroll"></div>
+        <datalist id="deptProjDatalist"></datalist>
+      </div>
+
+      <div class="actions" style="margin-top:10px;">
+        <button class="blue" id="addBoxBtn" type="button">+ Add Project Box (Unlimited)</button>
+        <button class="sec" id="reset10Btn" type="button">Reset to 10 Boxes</button>
+        <button class="sec" id="clearBoxesBtn" type="button">Clear All Boxes</button>
+        <button class="ok" id="autoAllocBtn" type="button">Auto Allocate (8h N / Rest OT)</button>
+      </div>
+      <div class="boxes" id="boxesGrid"></div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Total Hours (N+O)</span><strong id="kTotal">0</strong></div>
+        <div class="kpi"><span>Basic (N) — Max 8h</span><strong id="kBasic">0</strong></div>
+        <div class="kpi"><span>Overtime (O) — Max 16h</span><strong id="kOt">0</strong></div>
+        <div class="kpi"><span>Active Projects</span><strong id="kBoxes">0</strong></div>
+      </div>
+      <div style="margin-top:10px;" class="actions">
+        <button class="ok" id="saveLogBtn" type="button">Submit Log</button>
+      </div>
+    </section>
+
+    <section class="card tab-pane hidden" id="retroTab">
+      <h3>Revised / Retro (R) Overtime — Whole Hours Only (Date-Wise + Multiple Projects)</h3>
+      <div class="grid">
+        <div><label>Department</label><select id="retroDept" disabled></select></div>
+        <div><label>Batch / Badge No.</label><input id="retroBadge" list="deptEmpDatalist" placeholder="Enter Batch #" /></div>
+        <div><label>Client / W/O No. (Manual)</label><input id="retroWo" placeholder="Enter Client / RET #" /></div>
+        <div style="grid-column:span 2;"><label>Reason (Required for Audit & Payroll)</label><input id="retroReason" placeholder="Missed OT from previous sheet / cross-project support" /></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Department Projects (Tap to Fill Next Retro Box)</label>
+        <div id="retroQuickChips" class="chips-scroll"></div>
+      </div>
+
+      <div class="actions" style="margin-top:10px;">
+        <button class="retro" id="addRetroBoxBtn" type="button">+ Add Retro Box (Unlimited)</button>
+        <button class="sec" id="resetRetro10Btn" type="button">Reset to 10 Boxes</button>
+        <button class="sec" id="clearRetroBoxesBtn" type="button">Clear All Boxes</button>
+      </div>
+      <div class="boxes" id="retroBoxesGrid"></div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Total Revised OT (O)</span><strong id="rTotOt">0</strong></div>
+        <div class="kpi"><span>Basic (N)</span><strong>0 (Retro R)</strong></div>
+        <div class="kpi"><span>Active Date-Wise Entries</span><strong id="rBoxes">0</strong></div>
+      </div>
+      <div style="margin-top:10px;" class="actions">
+        <button class="retro" id="saveRetroBtn" type="button">Submit All Date-Wise Retro (R) OT</button>
+      </div>
+    </section>
+
+    <section class="card tab-pane hidden" id="queueTab">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
+        <h3>Timesheet Queue (Monthly View + Lock Status Visibility)</h3>
+        <div class="actions">
+          <select id="filterDept" style="width:auto;"></select>
+          <select id="filterMonth" style="width:auto;"></select>
+          <button class="blue" id="exportWordQueueBtn" type="button">Download Word Sheet (.doc)</button>
+        </div>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Total Basic (N)</span><strong id="sBasic">0h</strong></div>
+        <div class="kpi"><span>Total Overtime (O)</span><strong id="sOt">0h</strong></div>
+        <div class="kpi"><span>Grand Total (N+O)</span><strong id="sGrand">0h</strong></div>
+        <div class="kpi"><span>Retro (R) Entries</span><strong id="sRetro">0</strong></div>
+        <div class="kpi"><span>Locked / Open Days</span><strong id="sLockInfo">0L / 0O</strong></div>
+        <div class="kpi"><span>Absent (A) / Medical (M)</span><strong id="sAmInfo">0A / 0M</strong></div>
+      </div>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Date</th><th>Dept</th><th>Batch/Badge</th><th>Client/W/O</th><th>Code</th><th>Projects (N / OT)</th><th>N</th><th>O</th><th>Edited By</th><th>Stage</th><th>Controls</th></tr></thead>
+          <tbody id="queueBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card tab-pane hidden" id="transportTab">
+      <h3>Transportation Timesheet (Coordinators & Admin View-Only; Transport Supervisor Own Dept)</h3>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Date</th><th>Batch/Badge</th><th>Client/W/O</th><th>Code</th><th>Projects (N / OT)</th><th>N</th><th>O</th><th>Stage</th></tr></thead>
+          <tbody id="tfBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card tab-pane hidden" id="empTab">
+      <h3>Employees, Transfer & Password Reset</h3>
+      <div id="empManageControls">
+        <div class="grid">
+          <div><label>Department</label><select id="empDeptSelect"></select></div>
+          <div><label>Batch / Badge No. (Manual)</label><input id="newEmpBadge" placeholder="Enter Batch #" /></div>
+          <div><label>Employee / Labor Name</label><input id="newEmpName" placeholder="Enter Name" /></div>
+          <div><label>Role</label><select id="newEmpRole"></select></div>
+          <div style="display:flex;align-items:flex-end;"><button class="ok" id="addEmpBtn" type="button" style="width:100%;">+ Add / Transfer</button></div>
+        </div>
+        <div style="margin-top:8px;">
+          <label>Bulk Upload Employees / Labor (Format: BatchNo, Name, Role, OptionalPassword — one per line)</label>
+          <textarea id="bulkEmpInput" placeholder="5134, Kiruba, Employee, 1234"></textarea>
+          <button class="blue" id="bulkEmpBtn" type="button" style="margin-top:6px;">Upload Employees</button>
+        </div>
+      </div>
+      <datalist id="deptEmpDatalist"></datalist>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Batch / Badge</th><th>Name</th><th>Department</th><th>Role</th><th>Password</th><th>Action</th></tr></thead>
+          <tbody id="empTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card tab-pane hidden" id="analysisTab">
+      <h3>8-Department Head Codes, On-Call Codes & Master Projects (Coordinator, Clerk & Admin)</h3>
+      <div id="projManageControls">
+        <div class="grid">
+          <div><label>Department</label><select id="projDeptSelect"></select></div>
+          <div><label>Dept Head Code (e.g. 4001 / 3001)</label><input id="deptHeadCodeInput" placeholder="Enter Head Code" /></div>
+          <div><label>On-Call Project Code (e.g. 4002 / 3002)</label><input id="deptOnCallCodeInput" placeholder="Enter On-Call Code" /></div>
+          <div style="display:flex;align-items:flex-end;"><button class="blue" id="saveDeptCodesBtn" type="button" style="width:100%;">Save Head & On-Call</button></div>
+        </div>
+
+        <div class="grid" style="margin-top:10px;">
+          <div><label>Project / Client Code (Manual)</label><input id="newProjCodeInput" placeholder="Enter Code #" /></div>
+          <div><label>Project / Client Name (Manual)</label><input id="newProjNameInput" placeholder="Enter Client / Project Name" /></div>
+          <div style="display:flex;align-items:flex-end;"><button class="ok" id="addMasterProjBtn" type="button" style="width:100%;">+ Add Project</button></div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <label>Bulk Upload / Paste Projects (Format: Code - Name, one per line or comma separated)</label>
+          <textarea id="bulkProjInput" placeholder="Enter Code - Client/Project Name"></textarea>
+          <div class="actions" style="margin-top:6px;">
+            <button class="blue" id="bulkProjBtn" type="button">Upload & Sort Number-Wise</button>
+            <button class="sec" id="csvTriggerBtn" type="button">Upload CSV / TXT</button>
+            <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden" />
+            <button class="rm-btn" id="clearDeptProjsBtn" type="button" style="padding:7px 12px;font-size:12px;">Remove All in Selected Dept</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Department</th><th>Head Code</th><th>On-Call Code</th><th>Projects (Sorted Number-Wise)</th></tr></thead>
+          <tbody id="deptProjectsBody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:16px;">Department-Wise Work Order (W/O) Analysis (Own Department View)</h4>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Department</th><th>Work Order (W/O)</th><th>Entries</th><th>Basic (N)</th><th>Overtime (O)</th><th>Retro (R)</th><th>Total (N+O)</th></tr></thead>
+          <tbody id="woAnalysisBody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:14px;">Department Analysis Note</h4>
+      <textarea id="analysisNoteInput"></textarea>
+      <div class="actions" style="margin-top:6px;"><button class="blue" id="saveAnalysisBtn" type="button">Save Analysis Note</button></div>
+    </section>
+
+    <section class="card tab-pane hidden" id="reportTab">
+      <h3>Monthly Timesheet, Period OT Check (1–10 / 1–15) & 3-Month Update</h3>
+      <div class="grid">
+        <div><label>Month</label><select id="repMonth"></select></div>
+        <div><label>Batch / Badge No.</label><select id="repBadge"></select></div>
+        <div>
+          <label>View Range</label>
+          <select id="repRange">
+            <option value="ALL">Full Month (1–31)</option>
+            <option value="1-10">Days 1 to 10</option>
+            <option value="1-15">Days 1 to 15</option>
+            <option value="16-31">Days 16 to 31</option>
+          </select>
+        </div>
+        <div><label>Remarks (Optional)</label><input id="repCoordNote" /></div>
+      </div>
+      <div class="actions" style="margin-top:10px;">
+        <button class="blue" id="saveRepNoteBtn" type="button">Save Optional Note</button>
+        <button class="ok" id="printSingleBtn" type="button">Print A4 Portrait</button>
+        <button class="sec" id="exportWordSingleBtn" type="button">Download Word Sheet (.doc)</button>
+      </div>
+      <div class="kpi-row">
+        <div class="kpi"><span>Selected Range Basic (N)</span><strong id="rRangeN">0h</strong></div>
+        <div class="kpi"><span>Selected Range OT (O)</span><strong id="rRangeO">0h</strong></div>
+        <div class="kpi"><span>Lock Status (View Only)</span><strong id="rLockStatus">0L / 0O</strong></div>
+        <div class="kpi"><span>Last 3 Months Total OT</span><strong id="rThreeMonthOt">0h</strong></div>
+      </div>
+      <div id="threeMonthSummary" style="margin-top:10px;"></div>
+      <div id="reportPreview" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="card tab-pane hidden" id="auditTab">
+      <h3>Audit Trail (Auth, Password Reset, Transfers, Projects, W/O Alerts, Locks, Re-opens)</h3>
+      <div style="overflow:auto;">
+        <table>
+          <thead><tr><th>Time</th><th>Actor</th><th>Role</th><th>Dept</th><th>Action</th><th>Target</th><th>Reason / Details</th></tr></thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="print-sheet" id="printSheet"></div>
+
+<script>
+const OPS_DEPTS = ["Maintenance", "Gardening and Pest Control", "Cleaning", "Pool Care"];
+const DEPTS = ["Operations", ...OPS_DEPTS, "Transportation", "Finance", "HR"];
+const STORE_KEY = "ESS_DTR_FULL_UNLIMITED_V11";
+const MAX_BASIC_DAY = 8;
+const MAX_OT_DAY = 16;
+
+const DEFAULT_DB = {
+  users: [
+    { badge:"5101", name:"Operations Staff", dept:"Operations", role:"OperationStaff", passHash:"" },
+    { badge:"8001", name:"Operation Clerk", dept:"Operations", role:"OperationClerk", passHash:"" },
+    { badge:"5134", name:"Kiruba", dept:"Maintenance", role:"Employee", passHash:"" },
+    { badge:"7001", name:"Maint Supervisor", dept:"Maintenance", role:"Supervisor", passHash:"" },
+    { badge:"7501", name:"Maint Coordinator", dept:"Maintenance", role:"Coordinator", passHash:"" },
+    { badge:"7009", name:"Transport Supervisor", dept:"Transportation", role:"Supervisor", passHash:"" },
+    { badge:"8501", name:"HR Staff", dept:"HR", role:"HR", passHash:"" },
+    { badge:"8601", name:"Finance Staff", dept:"Finance", role:"Finance", passHash:"" },
+    { badge:"9001", name:"Admin", dept:"Operations", role:"Admin", passHash:"" }
+  ],
+  deptMeta: {
+    "Operations": { head:"1001", onCall:"1002" },
+    "Maintenance": { head:"3001", onCall:"3002" },
+    "Gardening and Pest Control": { head:"4001", onCall:"4002" },
+    "Cleaning": { head:"5001", onCall:"5002" },
+    "Pool Care": { head:"6001", onCall:"6002" },
+    "Transportation": { head:"7001", onCall:"7002" },
+    "Finance": { head:"8001", onCall:"8002" },
+    "HR": { head:"9001", onCall:"9002" }
+  },
+  deptProjects: {
+    "Operations": [],
+    "Maintenance": ["3001 - Maint Head", "3002 - On-Call Maintenance"],
+    "Gardening and Pest Control": ["4001 - Gardening Head", "4002 - On-Call Gardening"],
+    "Cleaning": ["5001 - Cleaning Head", "5002 - On-Call Cleaning"],
+    "Pool Care": ["6001 - Pool Head", "6002 - On-Call Pool Care"],
+    "Transportation": [],
+    "Finance": [],
+    "HR": []
+  },
+  logs: [],
+  analysisNotes: {},
+  reportNotes: {},
+  auditLogs: []
+};
+
+let db = loadDb();
+let session = null;
+let boxCount = 10;
+let retroBoxCount = 10;
+
+function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DB)); }
+function loadDb() {
+  try {
+    const r = localStorage.getItem(STORE_KEY);
+    const parsed = r ? JSON.parse(r) : {};
+    return Object.assign(cloneDefault(), parsed, {
+      deptMeta: Object.assign(cloneDefault().deptMeta, parsed.deptMeta || {}),
+      deptProjects: Object.assign(cloneDefault().deptProjects, parsed.deptProjects || {})
+    });
+  } catch { return cloneDefault(); }
+}
+function saveDb() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "h_" + (h >>> 0).toString(16);
+}
+function addAudit(action, target, reason, dept) {
+  db.auditLogs.unshift({
+    time: new Date().toISOString().replace("T"," ").slice(0,19),
+    actor: session ? session.badge : "SYSTEM",
+    role: session ? session.role : "SYSTEM",
+    dept: dept || (session ? session.dept : "-"),
+    action, target, reason: reason || "-"
+  });
+  if (db.auditLogs.length > 600) db.auditLogs.length = 600;
+}
+function notify(text) {
+  const el = document.getElementById("statusMsg");
+  el.textContent = text;
+  el.classList.remove("hidden");
+  clearTimeout(notify._t);
+  notify._t = setTimeout(() => el.classList.add("hidden"), 4500);
+}
+
+function canApproveDept(dept) {
+  if (!session || session.dept !== dept) return false;
+  if (dept === "Transportation") return session.role === "Supervisor";
+  if (OPS_DEPTS.includes(dept) || dept === "Operations") return session.role === "Supervisor" || session.role === "Coordinator";
+  return false;
+}
+function canManageEmployees() { return session && ["Coordinator", "OperationClerk", "Admin"].includes(session.role); }
+function canManageProjects() { return session && ["Coordinator", "OperationClerk", "Admin"].includes(session.role); }
+function canResetPasswordFor(user) {
+  if (!session) return false;
+  if (["Coordinator", "OperationClerk", "Admin"].includes(session.role)) return true;
+  if (session.role === "Supervisor") return user.dept === session.dept && user.role === "Employee";
+  return false;
+}
+function canEditOpenDtr(l) {
+  if (!session || l.stage === "LOCKED") return false;
+  if (session.role === "Admin") return false;
+  if (session.role === "OperationClerk") return l.dept !== "Transportation";
+  if (session.role === "Coordinator" && l.dept === "Transportation") return false;
+  return canApproveDept(l.dept);
+}
+function canLockOrReopen(l) {
+  if (!session || session.role === "OperationClerk" || session.role === "Admin") return false;
+  if (session.role === "Coordinator" && l.dept === "Transportation") return false;
+  return canApproveDept(l.dept);
+}
+function isReadOnlyRole() { return session && session.role === "Admin"; }
+
+function getSortedDeptProjects(dept) {
+  const list = (db.deptProjects && db.deptProjects[dept]) ? [...db.deptProjects[dept]] : [];
+  return list.sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" }));
+}
+function isOnCallProject(dept, projCode) {
+  const clean = String(projCode || "").trim();
+  if (!clean) return false;
+  const meta = (db.deptMeta && db.deptMeta[dept]) || {};
+  return Boolean(meta.onCall && clean === String(meta.onCall).trim());
+}
+function computeCappedTotals(entries) {
+  const rawN = entries.reduce((s, x) => s + Number(x.n || 0), 0);
+  const rawO = entries.reduce((s, x) => s + Number(x.ot || 0), 0);
+  const basicN = Math.min(MAX_BASIC_DAY, Math.max(0, Math.round(rawN)));
+  const overflowN = Math.max(0, Math.round(rawN) - basicN);
+  const overtimeO = Math.max(0, Math.round(rawO) + overflowN);
+  return { rawN, rawO, basicN, overtimeO, overflowN };
+}
+
+function renderBoxes(preserve = true) {
+  const g = document.getElementById("boxesGrid");
+  const prev = preserve ? getBoxEntries(false) : [];
+  g.innerHTML = "";
+  for (let i = 1; i <= boxCount; i++) {
+    const old = prev[i - 1] || { proj: "", n: "", ot: "", internalWo: false };
+    const d = document.createElement("div");
+    d.className = "box";
+    d.innerHTML = `
+      <div class="b-lbl">
+        <span>Box ${i}</span>
+        <label class="wo-chk"><input class="iwo" type="checkbox" ${old.internalWo ? "checked" : ""} />Internal W/O</label>
+        ${boxCount > 1 ? `<button class="rm-btn" type="button" onclick="removeBox(${i-1})">×</button>` : ""}
+      </div>
+      <div class="row2">
+        <input class="p" list="deptProjDatalist" placeholder="Proj #" value="${old.proj}" />
+        <input class="n" type="number" step="1" min="0" max="8" placeholder="Normal" value="${old.n || ""}" />
+        <input class="ot" type="number" step="1" min="0" max="16" placeholder="OT" value="${old.ot || ""}" />
+      </div>`;
+    g.appendChild(d);
+  }
+  updateEntryKpis();
+}
+function removeBox(idx) {
+  const cur = getBoxEntries(false);
+  cur.splice(idx, 1);
+  boxCount = Math.max(1, boxCount - 1);
+  renderBoxes(false);
+  const inputs = document.querySelectorAll("#boxesGrid .box");
+  cur.forEach((item, i) => {
+    if (inputs[i]) {
+      inputs[i].querySelector(".p").value = item.proj;
+      inputs[i].querySelector(".n").value = item.n;
+      inputs[i].querySelector(".ot").value = item.ot;
+      inputs[i].querySelector(".iwo").checked = Boolean(item.internalWo);
+    }
+  });
+  updateEntryKpis();
+}
+function getBoxEntries(onlyValid = true) {
+  const out = [];
+  document.querySelectorAll("#boxesGrid .box").forEach(b => {
+    const proj = b.querySelector(".p").value.trim();
+    const n = Math.max(0, Math.round(Number(b.querySelector(".n").value || 0)));
+    const ot = Math.max(0, Math.round(Number(b.querySelector(".ot").value || 0)));
+    const internalWo = Boolean(b.querySelector(".iwo").checked);
+    const hours = n + ot;
+    if (!onlyValid || (proj && hours > 0)) out.push({ proj, n, ot, hours, internalWo });
+  });
+  return out;
+}
+function updateEntryKpis() {
+  const boxes = [...document.querySelectorAll("#boxesGrid .box")];
+  const onCallProjs = new Set();
+  const internalWoProjs = new Set();
+  const normalProjs = new Set();
+  boxes.forEach(b => {
+    const p = b.querySelector(".p").value.trim();
+    const iwo = b.querySelector(".iwo").checked;
+    const onCall = session && isOnCallProject(session.dept, p);
+    b.classList.toggle("wo-alert", Boolean(onCall));
+    if (!p) return;
+    if (onCall) onCallProjs.add(p);
+    if (iwo) internalWoProjs.add(p);
+    if (!onCall && !iwo) normalProjs.add(p);
+  });
+  const e = getBoxEntries(true);
+  const totals = computeCappedTotals(e);
+  const alertBar = document.getElementById("woAlertBar");
+  const warnings = [];
+  if (onCallProjs.size) warnings.push(`On-Call (${[...onCallProjs].join(", ")}) requires Client / W/O No.`);
+  if (internalWoProjs.size) warnings.push(`Internal W/O tagged on: ${[...internalWoProjs].join(", ")}`);
+  if (normalProjs.size && internalWoProjs.size) warnings.push(`Normal/Fixed duty also active on: ${[...normalProjs].join(", ")}`);
+  if (totals.overflowN > 0) warnings.push(`Basic (N) capped at ${MAX_BASIC_DAY}h; ${totals.overflowN}h moved to OT`);
+  if (totals.overtimeO > MAX_OT_DAY) warnings.push(`OT (${totals.overtimeO}h) exceeds ${MAX_OT_DAY}h daily cap!`);
+  if (warnings.length) { alertBar.textContent = "NOTICE: " + warnings.join(" • "); alertBar.classList.remove("hidden"); }
+  else alertBar.classList.add("hidden");
+  document.getElementById("kTotal").textContent = totals.basicN + totals.overtimeO;
+  document.getElementById("kBasic").textContent = totals.basicN;
+  document.getElementById("kOt").textContent = totals.overtimeO;
+  document.getElementById("kBoxes").textContent = `${e.length} (Slots: ${boxCount})`;
+}
+function autoAllocateBoxes() {
+  const boxes = [...document.querySelectorAll("#boxesGrid .box")];
+  let remBasic = MAX_BASIC_DAY;
+  boxes.forEach(b => {
+    const proj = b.querySelector(".p").value.trim();
+    const nInp = b.querySelector(".n");
+    const otInp = b.querySelector(".ot");
+    const total = Math.max(0, Math.round(Number(nInp.value || 0) + Number(otInp.value || 0)));
+    if (!proj || total <= 0) return;
+    const allocN = Math.min(total, remBasic);
+    const allocOt = Math.max(0, total - allocN);
+    remBasic = Math.max(0, remBasic - allocN);
+    nInp.value = allocN || "";
+    otInp.value = allocOt || "";
+  });
+  updateEntryKpis();
+  notify("Auto-allocated: Max 8h Basic (N) & balance Overtime (O) in whole hours.");
+}
+function fillNextProj(code) {
+  const boxes = [...document.querySelectorAll("#boxesGrid .box")];
+  const target = boxes.find(b => !b.querySelector(".p").value.trim()) || boxes[0];
+  if (!target) return;
+  target.querySelector(".p").value = code;
+  target.querySelector(".n").focus();
+  updateEntryKpis();
+}
+
+function renderRetroBoxes(preserve = true) {
+  const g = document.getElementById("retroBoxesGrid");
+  const prev = preserve ? getRetroEntries(false) : [];
+  const defDate = new Date().toISOString().slice(0, 10);
+  g.innerHTML = "";
+  for (let i = 1; i <= retroBoxCount; i++) {
+    const old = prev[i - 1] || { date: defDate, proj: "", ot: "" };
+    const d = document.createElement("div");
+    d.className = "box";
+    d.innerHTML = `
+      <div class="b-lbl"><span>Retro Box ${i}</span>${retroBoxCount > 1 ? `<button class="rm-btn" type="button" onclick="removeRetroBox(${i-1})">×</button>` : ""}</div>
+      <div class="row3">
+        <input class="rd" type="date" value="${old.date || defDate}" />
+        <input class="rp" list="deptProjDatalist" placeholder="Proj #" value="${old.proj}" />
+        <input class="rot" type="number" step="1" placeholder="OT (+/-)" value="${old.ot || ""}" />
+      </div>`;
+    g.appendChild(d);
+  }
+  updateRetroKpis();
+}
+function removeRetroBox(idx) {
+  const cur = getRetroEntries(false);
+  cur.splice(idx, 1);
+  retroBoxCount = Math.max(1, retroBoxCount - 1);
+  renderRetroBoxes(false);
+  const inputs = document.querySelectorAll("#retroBoxesGrid .box");
+  cur.forEach((item, i) => {
+    if (inputs[i]) {
+      inputs[i].querySelector(".rd").value = item.date;
+      inputs[i].querySelector(".rp").value = item.proj;
+      inputs[i].querySelector(".rot").value = item.ot;
+    }
+  });
+  updateRetroKpis();
+}
+function getRetroEntries(onlyValid = true) {
+  const out = [];
+  document.querySelectorAll("#retroBoxesGrid .box").forEach(b => {
+    const date = b.querySelector(".rd").value;
+    const proj = b.querySelector(".rp").value.trim();
+    const ot = Math.round(Number(b.querySelector(".rot").value || 0));
+    if (!onlyValid || (date && proj && Number.isFinite(ot) && ot !== 0)) out.push({ date, proj, ot });
+  });
+  return out;
+}
+function updateRetroKpis() {
+  const e = getRetroEntries(true);
+  const tot = e.reduce((s, x) => s + x.ot, 0);
+  document.getElementById("rTotOt").textContent = tot;
+  document.getElementById("rBoxes").textContent = `${e.length} (Slots: ${retroBoxCount})`;
+}
+function fillNextRetroProj(code) {
+  const boxes = [...document.querySelectorAll("#retroBoxesGrid .box")];
+  const target = boxes.find(b => !b.querySelector(".rp").value.trim()) || boxes[0];
+  if (!target) return;
+  target.querySelector(".rp").value = code;
+  target.querySelector(".rot").focus();
+  updateRetroKpis();
+}
+
+function syncDeptCodeInputs() {
+  const d = document.getElementById("projDeptSelect").value;
+  const meta = (db.deptMeta && db.deptMeta[d]) || { head: "", onCall: "" };
+  document.getElementById("deptHeadCodeInput").value = meta.head || "";
+  document.getElementById("deptOnCallCodeInput").value = meta.onCall || "";
+}
+
+function login() {
+  const badge = document.getElementById("loginBadge").value.trim();
+  const pass = document.getElementById("loginPass").value;
+  const user = db.users.find(u => u.badge === badge);
+  if (!user) return notify("Batch / Badge No. not found. Ask Coordinator, Operation Clerk, or Admin.");
+  if (!pass || pass.length < 4) return notify("Password must be at least 4 characters.");
+  const h = simpleHash(pass);
+  if (!user.passHash) {
+    user.passHash = h; saveDb();
+    addAudit("SET_PASSWORD", badge, "Initial self-set password", user.dept);
+    notify("Password set for your Batch No.");
+  } else if (user.passHash !== h) {
+    addAudit("FAILED_LOGIN", badge, "Wrong password", user.dept); saveDb();
+    return notify("Invalid password. Contact Supervisor (own dept), Coordinator, Clerk, or Admin to reset.");
+  }
+  session = { badge: user.badge, name: user.name, dept: user.dept, role: user.role };
+  document.getElementById("loginPass").value = "";
+  document.getElementById("loginCard").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  document.getElementById("changePassBtn").classList.remove("hidden");
+  document.getElementById("sessionInfo").textContent = `${session.name} (${session.badge}) • ${session.role} • ${session.dept}`;
+
+  document.getElementById("dtrDept").innerHTML = `<option value="${session.dept}">${session.dept}</option>`;
+  document.getElementById("retroDept").innerHTML = `<option value="${session.dept}">${session.dept}</option>`;
+  document.getElementById("dtrBadge").value = session.badge;
+  document.getElementById("retroBadge").value = session.badge;
+  document.getElementById("dtrName").value = session.name;
+  document.getElementById("dtrDate").value = new Date().toISOString().slice(0, 10);
+
+  const ro = isReadOnlyRole();
+  document.getElementById("entryTabBtn").classList.toggle("hidden", ro);
+  document.getElementById("retroTabBtn").classList.toggle("hidden", ro);
+  document.getElementById("empTabBtn").classList.toggle("hidden", !(canManageEmployees() || session.role === "Supervisor"));
+  document.getElementById("analysisTabBtn").classList.toggle("hidden", !(canManageProjects() || session.role === "Supervisor"));
+  document.getElementById("auditTabBtn").classList.toggle("hidden", !(canApproveDept(session.dept) || ["Admin", "OperationClerk"].includes(session.role)));
+  document.getElementById("empManageControls").classList.toggle("hidden", !canManageEmployees());
+  document.getElementById("projManageControls").classList.toggle("hidden", !canManageProjects());
+
+  const pds = document.getElementById("projDeptSelect");
+  const projDepts = (["Admin", "OperationClerk"].includes(session.role)) ? DEPTS : [session.dept];
+  pds.innerHTML = projDepts.map(d => `<option value="${d}">${d}</option>`).join("");
+  pds.value = session.dept;
+  syncDeptCodeInputs();
+
+  const eds = document.getElementById("empDeptSelect");
+  const empDepts = (["Admin", "OperationClerk"].includes(session.role)) ? DEPTS : [session.dept];
+  eds.innerHTML = empDepts.map(d => `<option value="${d}">${d}</option>`).join("");
+  eds.value = session.dept;
+  updateEmpRoleOptions();
+
+  const fd = document.getElementById("filterDept");
+  const allowedDepts = session.role === "Admin" ? DEPTS : session.role === "OperationClerk" ? DEPTS.filter(d => d !== "Transportation") : session.role === "Coordinator" ? Array.from(new Set([session.dept, "Transportation"])) : [session.dept];
+  fd.innerHTML = (session.role === "Admin" ? [`<option value="ALL">All 8 Depts</option>`] : []).concat(allowedDepts.map(d => `<option value="${d}">${d}</option>`)).join("");
+  fd.value = session.role === "Admin" ? "ALL" : session.dept;
+
+  renderRetroBoxes(false);
+  renderAll();
+}
+function logout() {
+  session = null;
+  document.getElementById("changePassBtn").classList.add("hidden");
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("loginCard").classList.remove("hidden");
+  document.getElementById("sessionInfo").textContent = "Not Logged In";
+}
+
+function visibleLogs() {
+  return db.logs.filter(l => {
+    if (session.role === "Admin") return true;
+    if (session.role === "OperationClerk") return l.dept !== "Transportation";
+    if (["OperationStaff", "Finance", "HR", "Employee"].includes(session.role)) return l.badge === session.badge;
+    if (session.dept === "Operations" && session.role === "Coordinator") return OPS_DEPTS.includes(l.dept) || l.dept === "Operations" || l.dept === "Transportation";
+    if (session.role === "Coordinator") return l.dept === session.dept || l.dept === "Transportation";
+    if (session.dept === "Transportation") return l.dept === "Transportation" && (session.role === "Supervisor" ? true : l.badge === session.badge);
+    return l.dept === session.dept;
+  });
+}
+
+function saveLog() {
+  if (isReadOnlyRole()) return notify("Read-only role.");
+  const entries = getBoxEntries(true);
+  if (!entries.length) return notify("Enter at least 1 project & hours.");
+  const wo = document.getElementById("dtrWo").value.trim();
+  if (entries.some(e => isOnCallProject(session.dept, e.proj)) && !wo) return notify("On-Call project requires Client / W/O No.");
+  const totals = computeCappedTotals(entries);
+  if (totals.overtimeO > MAX_OT_DAY) return notify(`Overtime cannot exceed ${MAX_OT_DAY} hours per day.`);
+  const date = document.getElementById("dtrDate").value || new Date().toISOString().slice(0, 10);
+  const ex = db.logs.find(x => x.badge === session.badge && x.date === date && x.code !== "R");
+  if (ex && ex.stage === "LOCKED") return notify("Locked by Coordinator. Cannot modify.");
+  const id = "log_" + Date.now();
+  db.logs.unshift({ id, date, dept: session.dept, badge: session.badge, wo, code: "N", entries, basicN: totals.basicN, overtimeO: totals.overtimeO, stage: "OPEN", editedBy: "-" });
+  addAudit("CREATE_DTR", id, `${date} W/O:${wo || "-"} Projects:${entries.length} N:${totals.basicN} O:${totals.overtimeO}`, session.dept);
+  saveDb();
+  notify(totals.overflowN > 0 ? `Submitted. Basic capped at 8h; ${totals.overflowN}h moved to OT.` : "Submitted.");
+  renderAll();
+}
+
+function saveRetro() {
+  if (isReadOnlyRole()) return notify("Read-only role.");
+  const entries = getRetroEntries(true);
+  if (!entries.length) return notify("Enter at least 1 Date, Project & OT hours.");
+  const badge = (document.getElementById("retroBadge").value || session.badge).trim();
+  const wo = document.getElementById("retroWo").value.trim() || "RET-ADJ";
+  const reason = document.getElementById("retroReason").value.trim();
+  if (reason.length < 4) return notify("Reason is required for Revised/Retro (R) OT.");
+  const byDate = {};
+  entries.forEach(item => { byDate[item.date] = byDate[item.date] || []; byDate[item.date].push({ proj: item.proj, n: 0, ot: item.ot }); });
+  Object.keys(byDate).sort().forEach((d, idx) => {
+    const dayItems = byDate[d];
+    const sumOt = dayItems.reduce((s, x) => s + x.ot, 0);
+    const id = `retro_${Date.now()}_${idx}`;
+    db.logs.unshift({ id, date: d, dept: session.dept, badge, wo, code: "R", entries: dayItems, basicN: 0, overtimeO: sumOt, stage: "OPEN", editedBy: `${session.role}:${session.badge}` });
+    addAudit("RETRO_R_OT", id, `${badge} ${d} OT:${sumOt} | ${reason}`, session.dept);
+  });
+  saveDb();
+  document.getElementById("retroReason").value = "";
+  renderRetroBoxes(false);
+  notify(`Submitted ${Object.keys(byDate).length} date-wise Retro (R) OT entry/entries.`);
+  renderAll();
+}
+
+function setCode(id, code) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l || !canEditOpenDtr(l)) return notify("Not allowed or LOCKED by Coordinator.");
+  l.code = code;
+  if (code === "A") { l.basicN = 0; l.overtimeO = 0; }
+  if (code === "M") { const p = (l.entries[0] && l.entries[0].proj) || "MED"; l.entries = [{ proj: p, n: 8, ot: 0 }]; l.basicN = 8; l.overtimeO = 0; }
+  l.editedBy = `${session.role}:${session.badge}`;
+  addAudit("SET_CODE_" + code, id, `N:${l.basicN} O:${l.overtimeO}`, l.dept); saveDb(); renderAll();
+}
+function editLog(id) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l || !canEditOpenDtr(l)) return notify("Not allowed or LOCKED by Coordinator.");
+  const wo = prompt("Client / W/O No.:", l.wo || "");
+  if (wo !== null) l.wo = wo.trim();
+  if (l.code === "R") {
+    const ot = prompt("Retro OT Hours (whole number, + or -):", String(l.overtimeO));
+    if (ot !== null && Number.isFinite(Number(ot))) { l.basicN = 0; l.overtimeO = Math.round(Number(ot)); }
+  } else {
+    const nVal = prompt("Normal Hours (N, max 8):", String(l.basicN));
+    const otVal = prompt("Overtime Hours (O, max 16):", String(l.overtimeO));
+    if (nVal !== null && otVal !== null) {
+      const totals = computeCappedTotals([{ n: Number(nVal || 0), ot: Number(otVal || 0) }]);
+      if (totals.overtimeO > MAX_OT_DAY) return notify(`OT cannot exceed ${MAX_OT_DAY}h.`);
+      l.basicN = totals.basicN; l.overtimeO = totals.overtimeO; l.code = (l.basicN + l.overtimeO) === 0 ? "A" : "N";
+    }
+  }
+  l.editedBy = `${session.role}:${session.badge}`;
+  addAudit("EDIT_DTR", id, `W/O:${l.wo} N:${l.basicN} O:${l.overtimeO}`, l.dept); saveDb(); renderAll();
+}
+function lockLog(id) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l || !canLockOrReopen(l)) return notify("Only Coordinator/Supervisor can lock.");
+  l.stage = "LOCKED"; l.editedBy = `${session.role}:${session.badge}`;
+  addAudit("LOCK_DTR", id, "Locked", l.dept); saveDb(); renderAll();
+}
+function reopenLog(id) {
+  const l = db.logs.find(x => x.id === id);
+  if (!l || l.stage !== "LOCKED" || !canLockOrReopen(l)) return notify("Only Coordinator/Supervisor can re-open locked sheets.");
+  const reason = (prompt("Re-open Reason (min 5 chars):") || "").trim();
+  if (reason.length < 5) return notify("Reason required.");
+  l.stage = "OPEN"; l.editedBy = `${session.role}:${session.badge}`;
+  addAudit("REOPEN_DTR", id, reason, l.dept); saveDb(); renderAll();
+}
+
+function formatEntriesText(entries) {
+  return (entries || []).map(e => {
+    const tag = e.internalWo ? "[Internal W/O]" : "";
+    if (e.n !== undefined || e.ot !== undefined) return `${e.proj}${tag} (N:${e.n || 0}, OT:${e.ot || 0})`;
+    return `${e.proj}:${e.hours || 0}`;
+  }).join(", ");
+}
+
+function renderQueue() {
+  const months = [...new Set(db.logs.map(l => l.date.slice(0, 7)))];
+  if (!months.includes("2026-12")) months.unshift("2026-12");
+  const fm = document.getElementById("filterMonth"), curM = fm.value || "ALL";
+  fm.innerHTML = `<option value="ALL">All Months</option>` + months.map(m => `<option value="${m}">${m}</option>`).join("");
+  fm.value = curM;
+  const fd = document.getElementById("filterDept").value || "ALL";
+  const rows = visibleLogs().filter(l => (curM === "ALL" || l.date.startsWith(curM)) && (fd === "ALL" || l.dept === fd));
+
+  const sumN = rows.reduce((s, x) => s + Number(x.basicN || 0), 0);
+  const sumO = rows.reduce((s, x) => s + Number(x.overtimeO || 0), 0);
+  const lockedCnt = rows.filter(x => x.stage === "LOCKED").length;
+  const openCnt = rows.length - lockedCnt;
+  document.getElementById("sBasic").textContent = sumN + "h";
+  document.getElementById("sOt").textContent = sumO + "h";
+  document.getElementById("sGrand").textContent = (sumN + sumO) + "h";
+  document.getElementById("sRetro").textContent = rows.filter(x => x.code === "R").length;
+  document.getElementById("sLockInfo").textContent = `${lockedCnt}L / ${openCnt}O`;
+  document.getElementById("sAmInfo").textContent = `${rows.filter(x => x.code === "A").length}A / ${rows.filter(x => x.code === "M").length}M`;
+
+  document.getElementById("queueBody").innerHTML = rows.map(l => {
+    const locked = l.stage === "LOCKED";
+    let ctrl = "<span style='color:#64748b'>View only (No lock control)</span>";
+    if (locked) ctrl = canLockOrReopen(l) ? `<button class="warn" type="button" onclick="reopenLog('${l.id}')">Re-open</button>` : "<span style='color:#334155;font-weight:700;'>LOCKED (View)</span>";
+    else if (canEditOpenDtr(l) || canLockOrReopen(l)) {
+      const editBtns = canEditOpenDtr(l) ? `<button type="button" onclick="editLog('${l.id}')">Edit</button><button class="sec" type="button" onclick="setCode('${l.id}','A')">A</button><button class="sec" type="button" onclick="setCode('${l.id}','M')">M</button>` : "";
+      const lockBtn = canLockOrReopen(l) ? `<button class="ok" type="button" onclick="lockLog('${l.id}')">Lock</button>` : "";
+      ctrl = editBtns + lockBtn;
+    }
+    return `<tr><td>${l.date}</td><td>${l.dept}</td><td>${l.badge}</td><td>${l.wo || "-"}</td><td class="${l.code === "R" ? "code-r" : ""}">${l.code || "N"}</td><td>${formatEntriesText(l.entries)}</td><td>${l.basicN}</td><td>${l.overtimeO}</td><td>${l.editedBy || "-"}</td><td><span class="stage ${l.stage}">${l.stage}</span></td><td class="actions">${ctrl}</td></tr>`;
+  }).join("") || `<tr><td colspan="11">No records.</td></tr>`;
+}
+
+function renderTransport() {
+  const canView = session.role === "Coordinator" || session.role === "Admin" || session.dept === "Transportation";
+  const body = document.getElementById("tfBody");
+  if (!canView) { body.innerHTML = `<tr><td colspan="8">No access to Transportation timesheet.</td></tr>`; return; }
+  const rows = db.logs.filter(l => l.dept === "Transportation").sort((a, b) => b.date.localeCompare(a.date));
+  body.innerHTML = rows.map(l => `<tr><td>${l.date}</td><td>${l.badge}</td><td>${l.wo || "-"}</td><td>${l.code || "N"}</td><td>${formatEntriesText(l.entries)}</td><td>${l.basicN}</td><td>${l.overtimeO}</td><td><span class="stage ${l.stage}">${l.stage}</span></td></tr>`).join("") || `<tr><td colspan="8">No transportation records.</td></tr>`;
+}
+
+function updateEmpRoleOptions() {
+  const d = document.getElementById("empDeptSelect").value;
+  const rSel = document.getElementById("newEmpRole");
+  let roles = ["Employee", "Supervisor", "Coordinator"];
+  if (d === "Operations") roles = ["OperationStaff", "OperationClerk", "Coordinator"];
+  if (d === "Transportation") roles = ["Employee", "Supervisor"];
+  if (d === "Finance") roles = ["Finance", "Employee"];
+  if (d === "HR") roles = ["HR", "Employee"];
+  rSel.innerHTML = roles.map(r => `<option value="${r}">${r}</option>`).join("");
+}
+function resetUserPassword(badge) {
+  const u = db.users.find(x => x.badge === badge);
+  if (!u || !canResetPasswordFor(u)) return notify("Not allowed to reset this user's password.");
+  u.passHash = ""; addAudit("RESET_PASSWORD", badge, `Reset by ${session.role}:${session.badge}`, u.dept); saveDb(); renderEmployees();
+  notify(`Password reset for Batch ${badge}. User will set a new password on next login.`);
+}
+function editEmployee(badge) {
+  if (!canManageEmployees()) return notify("Only Coordinator, Operation Clerk, or Admin can edit/transfer.");
+  const u = db.users.find(x => x.badge === badge);
+  if (!u) return;
+  const newBadge = prompt("Batch / Badge No.:", u.badge); if (!newBadge || !newBadge.trim()) return;
+  const newName = prompt("Employee Name:", u.name); if (!newName || !newName.trim()) return;
+  const newDept = ["Admin", "OperationClerk"].includes(session.role) ? (prompt("Department:", u.dept) || u.dept) : u.dept;
+  const newRole = prompt("Role:", u.role) || u.role;
+  const oldDept = u.dept;
+  u.badge = newBadge.trim(); u.name = newName.trim(); u.dept = newDept.trim(); u.role = newRole.trim();
+  addAudit("EDIT_EMPLOYEE", u.badge, `${oldDept} -> ${u.dept} (${u.role})`, u.dept); saveDb(); renderEmployees(); renderReport(); notify("Employee updated.");
+}
+function removeEmployee(badge) {
+  if (!canManageEmployees()) return notify("Only Coordinator, Operation Clerk, or Admin can remove.");
+  db.users = db.users.filter(u => u.badge !== badge);
+  addAudit("REMOVE_EMP", badge, "Removed employee", session.dept); saveDb(); renderEmployees(); renderReport(); notify("Employee removed.");
+}
+function renderEmployees() {
+  const list = db.users.filter(u => ["Admin", "OperationClerk"].includes(session.role) || u.dept === session.dept).sort((a, b) => String(a.badge).localeCompare(String(b.badge), undefined, { numeric: true }));
+  const dl = document.getElementById("deptEmpDatalist");
+  if (dl) dl.innerHTML = list.map(u => `<option value="${u.badge}">${u.name} (${u.dept})</option>`).join("");
+  const tbody = document.getElementById("empTableBody");
+  if (!tbody) return;
+  tbody.innerHTML = list.map(u => `<tr>
+    <td><b>${u.badge}</b></td><td>${u.name}</td><td>${u.dept}</td><td>${u.role}</td><td>${u.passHash ? "Set" : "Pending Reset"}</td>
+    <td class="actions">
+      ${canManageEmployees() ? `<button class="edit-btn" type="button" onclick="editEmployee('${u.badge}')">Edit / Transfer</button>` : ""}
+      ${canResetPasswordFor(u) ? `<button class="warn" type="button" onclick="resetUserPassword('${u.badge}')">Reset Pass</button>` : ""}
+      ${canManageEmployees() && u.badge !== session.badge ? `<button class="rm-btn" type="button" onclick="removeEmployee('${u.badge}')">Remove</button>` : ""}
+    </td>
+  </tr>`).join("") || `<tr><td colspan="6">No employees.</td></tr>`;
+}
+
+function editDeptProject(dept, idx) {
+  if (!canManageProjects()) return notify("Only Coordinator, Operation Clerk, or Admin can edit projects.");
+  const sorted = getSortedDeptProjects(dept); const cur = sorted[idx]; if (!cur) return;
+  const updated = prompt("Edit Project/Client (Code - Name):", cur); if (updated === null) return;
+  const clean = updated.trim(); const fullList = db.deptProjects[dept] || []; const rawIdx = fullList.indexOf(cur);
+  if (rawIdx >= 0) { if (clean) fullList[rawIdx] = clean; else fullList.splice(rawIdx, 1); }
+  db.deptProjects[dept] = Array.from(new Set(fullList));
+  addAudit("EDIT_PROJECT", dept, `${cur} -> ${clean || "REMOVED"}`, dept); saveDb(); renderDeptProjects(); notify("Updated.");
+}
+function removeDeptProject(dept, idx) {
+  if (!canManageProjects()) return notify("Only Coordinator, Operation Clerk, or Admin can remove projects.");
+  const sorted = getSortedDeptProjects(dept); const cur = sorted[idx]; if (!cur) return;
+  db.deptProjects[dept] = (db.deptProjects[dept] || []).filter(x => x !== cur);
+  addAudit("REMOVE_PROJECT", dept, cur, dept); saveDb(); renderDeptProjects(); notify("Removed.");
+}
+function renderDeptProjects() {
+  const showDepts = (session && ["Admin", "OperationClerk"].includes(session.role)) ? DEPTS : [session.dept];
+  document.getElementById("deptProjectsBody").innerHTML = showDepts.map(d => {
+    const meta = (db.deptMeta && db.deptMeta[d]) || { head: "-", onCall: "-" };
+    const sorted = getSortedDeptProjects(d);
+    const chips = sorted.map((p, i) => `<span class="proj-chip"><b>${p}</b>` + (canManageProjects() ? `<button class="edit-btn" type="button" onclick="editDeptProject('${d.replace(/'/g,"\\'")}',${i})">Edit</button><button class="rm-btn" type="button" onclick="removeDeptProject('${d.replace(/'/g,"\\'")}',${i})">×</button>` : "") + `</span>`).join("");
+    return `<tr><td><b>${d}</b></td><td>${meta.head || "-"}</td><td>${meta.onCall || "-"}</td><td>${chips || "-"}</td></tr>`;
+  }).join("");
+  const myProjs = getSortedDeptProjects(session.dept);
+  const dl = document.getElementById("deptProjDatalist"); if (dl) dl.innerHTML = myProjs.map(p => `<option value="${p.split(" - ")[0].trim()}"></option>`).join("");
+  const chips = document.getElementById("deptQuickChips"); if (chips) chips.innerHTML = myProjs.map(p => `<button class="sec" type="button" onclick="fillNextProj('${p.split(" - ")[0].trim()}')">${p}</button>`).join("");
+  const rChips = document.getElementById("retroQuickChips"); if (rChips) rChips.innerHTML = myProjs.map(p => `<button class="sec" type="button" onclick="fillNextRetroProj('${p.split(" - ")[0].trim()}')">${p}</button>`).join("");
+}
+
+function renderWoAnalysis() {
+  const scopedLogs = db.logs.filter(l => ["Admin", "OperationClerk"].includes(session.role) || l.dept === session.dept);
+  const map = {};
+  scopedLogs.forEach(l => {
+    const wo = (l.wo || "UNASSIGNED").trim(); const key = `${l.dept}||${wo}`;
+    if (!map[key]) map[key] = { dept: l.dept, wo, count: 0, n: 0, ot: 0, retro: 0 };
+    map[key].count += 1; map[key].n += Number(l.basicN || 0); map[key].ot += Number(l.overtimeO || 0); if (l.code === "R") map[key].retro += 1;
+  });
+  const rows = Object.values(map).sort((a, b) => a.dept.localeCompare(b.dept) || a.wo.localeCompare(b.wo));
+  document.getElementById("woAnalysisBody").innerHTML = rows.map(r => `<tr><td><b>${r.dept}</b></td><td>${r.wo}</td><td>${r.count}</td><td>${r.n}h</td><td>${r.ot}h</td><td>${r.retro}</td><td><b>${r.n + r.ot}h</b></td></tr>`).join("") || `<tr><td colspan="7">No W/O entries yet for this department.</td></tr>`;
+}
+
+function filterByRange(logs, range) {
+  if (range === "ALL") return logs;
+  const [start, end] = range.split("-").map(Number);
+  return logs.filter(l => { const day = Number(l.date.slice(8, 10)); return day >= start && day <= end; });
+}
+
+function buildReportHtml(badge, month, note, range = "ALL") {
+  const emp = db.users.find(u => u.badge === badge) || { badge, name: `Batch ${badge}`, dept: session.dept };
+  const monthLogs = db.logs.filter(l => l.badge === badge && l.date.startsWith(month)).sort((a, b) => a.date.localeCompare(b.date));
+  const logs = filterByRange(monthLogs, range);
+  const totN = logs.reduce((s, x) => s + Number(x.basicN || 0), 0);
+  const totO = logs.reduce((s, x) => s + Number(x.overtimeO || 0), 0);
+  const rDays = logs.filter(x => x.code === "R").length;
+  const aDays = logs.filter(x => x.code === "A").length;
+  const mDays = logs.filter(x => x.code === "M").length;
+  const lockedCnt = logs.filter(x => x.stage === "LOCKED").length;
+  const rowsHtml = logs.map(l => `<tr><td>${l.date.slice(8)}</td><td>${l.wo || "-"}</td><td>${l.code || "N"}</td><td>${formatEntriesText(l.entries)}</td><td>${l.basicN}</td><td>${l.overtimeO}</td><td>${l.stage}</td></tr>`).join("") || `<tr><td colspan="7">No entries</td></tr>`;
+  return `<div class="a4-box"><div class="a4-hdr"><div><b>ESS Electron Saudi Services Ltd.</b> — DTR (${range})</div><div>Batch: <b>${emp.badge}</b> | Name: <b>${emp.name}</b> | Dept: <b>${emp.dept}</b> | Month: <b>${month}</b> | Locked: <b>${lockedCnt}/${logs.length}</b></div></div><table class="a4-table"><thead><tr><th>Day</th><th>Client/W/O</th><th>Code</th><th>Projects (N / OT)</th><th>N</th><th>O</th><th>Stage</th></tr></thead><tbody>${rowsHtml}</tbody></table><div class="a4-ftr"><div><b>SUMMARY:</b> Basic N = <b>${totN}h</b> | OT O = <b>${totO}h</b> | Grand Total = <b>${totN + totO}h</b> | Retro (R) = <b>${rDays}</b> | Absent (A) = <b>${aDays}d</b> | Medical (M) = <b>${mDays}d</b></div></div>${note ? `<div class="a4-note"><b>Remarks:</b> ${note}</div>` : ""}<div class="a4-signs"><div>Employee</div><div>Supervisor</div><div>Coordinator / Clerk</div><div>Ack</div></div></div>`;
+}
+function downloadWord(filename, innerHtml) {
+  const doc = `<html><head><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse;font-family:Arial;font-size:10pt}th,td{border:1px solid #000;padding:4px}</style></head><body>${innerHtml}</body></html>`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([doc], { type: "application/msword" })); a.download = filename; a.click();
+}
+function getLastThreeMonths(monthStr) {
+  const [y, m] = monthStr.split("-").map(Number);
+  const out = [];
+  for (let i = 2; i >= 0; i--) {
+    const d = new Date(y, m - 1 - i, 1);
+    out.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`);
+  }
+  return out;
+}
+function renderReport() {
+  const months = [...new Set(db.logs.map(l => l.date.slice(0, 7)))];
+  if (!months.includes("2026-12")) months.unshift("2026-12");
+  months.sort();
+  const rm = document.getElementById("repMonth"), curM = rm.value || months[months.length - 1];
+  rm.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join(""); rm.value = curM;
+
+  const isSingleUser = ["OperationStaff", "Finance", "HR", "Employee"].includes(session.role);
+  const users = isSingleUser ? [{ badge: session.badge, name: session.name, dept: session.dept }] : db.users.filter(u => ["Admin", "OperationClerk"].includes(session.role) || u.dept === session.dept || (session.role === "Coordinator" && u.dept === "Transportation"));
+  const rb = document.getElementById("repBadge"), curB = isSingleUser ? session.badge : (rb.value || (users[0] && users[0].badge) || "5134");
+  rb.innerHTML = users.map(u => `<option value="${u.badge}">${u.badge} - ${u.name}</option>`).join(""); rb.value = curB; rb.disabled = isSingleUser;
+
+  const range = document.getElementById("repRange").value || "ALL";
+  const mLogs = db.logs.filter(l => l.badge === curB && l.date.startsWith(curM));
+  const rLogs = filterByRange(mLogs, range);
+  const rN = rLogs.reduce((s, x) => s + Number(x.basicN || 0), 0);
+  const rO = rLogs.reduce((s, x) => s + Number(x.overtimeO || 0), 0);
+  const lockedCnt = mLogs.filter(x => x.stage === "LOCKED").length;
+
+  document.getElementById("rRangeN").textContent = rN + "h";
+  document.getElementById("rRangeO").textContent = rO + "h";
+  document.getElementById("rLockStatus").textContent = `${lockedCnt}L / ${mLogs.length - lockedCnt}O`;
+
+  const threeMonths = getLastThreeMonths(curM);
+  let threeOt = 0;
+  const threeRows = threeMonths.map(m => {
+    const ml = db.logs.filter(l => l.badge === curB && l.date.startsWith(m));
+    const n = ml.reduce((s, x) => s + Number(x.basicN || 0), 0);
+    const o = ml.reduce((s, x) => s + Number(x.overtimeO || 0), 0);
+    const lck = ml.filter(x => x.stage === "LOCKED").length;
+    threeOt += o;
+    return `<tr><td><b>${m}</b></td><td>${ml.length}</td><td>${n}h</td><td>${o}h</td><td>${lck}L / ${ml.length - lck}O</td></tr>`;
+  }).join("");
+  document.getElementById("rThreeMonthOt").textContent = threeOt + "h";
+  document.getElementById("threeMonthSummary").innerHTML = `<b>3-Month Update (${threeMonths[0]} to ${threeMonths[2]}):</b><table><thead><tr><th>Month</th><th>Entries</th><th>Basic (N)</th><th>OT (O)</th><th>Lock Status (View)</th></tr></thead><tbody>${threeRows}</tbody></table>`;
+
+  const key = `${curB}_${curM}`;
+  document.getElementById("repCoordNote").value = db.reportNotes[key] || "";
+  document.getElementById("saveRepNoteBtn").disabled = !canApproveDept(session.dept) && !["Admin", "OperationClerk"].includes(session.role);
+  document.getElementById("reportPreview").innerHTML = buildReportHtml(curB, curM, db.reportNotes[key] || "", range);
+}
+function renderAudit() {
+  const list = db.auditLogs.filter(a => ["Admin", "OperationClerk"].includes(session.role) || a.dept === session.dept);
+  document.getElementById("auditBody").innerHTML = list.map(a => `<tr><td>${a.time}</td><td>${a.actor}</td><td>${a.role}</td><td>${a.dept}</td><td>${a.action}</td><td>${a.target}</td><td>${a.reason}</td></tr>`).join("") || `<tr><td colspan="7">No audit entries.</td></tr>`;
+}
+function renderAll() {
+  renderQueue(); renderTransport(); renderEmployees(); renderDeptProjects(); renderWoAnalysis();
+  document.getElementById("analysisNoteInput").value = db.analysisNotes[session.dept] || "";
+  renderReport(); renderAudit();
+}
+
+const qpBatch = new URLSearchParams(window.location.search).get("batch");
+if (qpBatch) document.getElementById("loginBadge").value = qpBatch.trim();
+renderBoxes(false);
+
+document.getElementById("changePassBtn").addEventListener("click", () => {
+  if (!session) return;
+  const newPass = (prompt("Enter new password (min 4 chars):") || "").trim();
+  if (newPass.length < 4) return notify("Password must be at least 4 characters.");
+  const u = db.users.find(x => x.badge === session.badge); if (!u) return;
+  u.passHash = simpleHash(newPass); addAudit("CHANGE_PASSWORD", session.badge, "Self password updated", session.dept); saveDb(); renderEmployees(); notify("Your password has been updated.");
+});
+document.getElementById("loginBtn").addEventListener("click", login);
+document.getElementById("logoutBtn").addEventListener("click", logout);
+document.getElementById("addBoxBtn").addEventListener("click", () => { boxCount += 1; renderBoxes(true); });
+document.getElementById("reset10Btn").addEventListener("click", () => { boxCount = 10; renderBoxes(true); });
+document.getElementById("clearBoxesBtn").addEventListener("click", () => { renderBoxes(false); });
+document.getElementById("autoAllocBtn").addEventListener("click", autoAllocateBoxes);
+document.getElementById("boxesGrid").addEventListener("input", updateEntryKpis);
+document.getElementById("boxesGrid").addEventListener("change", updateEntryKpis);
+document.getElementById("saveLogBtn").addEventListener("click", saveLog);
+document.getElementById("addRetroBoxBtn").addEventListener("click", () => { retroBoxCount += 1; renderRetroBoxes(true); });
+document.getElementById("resetRetro10Btn").addEventListener("click", () => { retroBoxCount = 10; renderRetroBoxes(true); });
+document.getElementById("clearRetroBoxesBtn").addEventListener("click", () => { renderRetroBoxes(false); });
+document.getElementById("retroBoxesGrid").addEventListener("input", updateRetroKpis);
+document.getElementById("saveRetroBtn").addEventListener("click", saveRetro);
+document.getElementById("filterMonth").addEventListener("change", renderQueue);
+document.getElementById("filterDept").addEventListener("change", renderQueue);
+document.getElementById("empDeptSelect").addEventListener("change", updateEmpRoleOptions);
+document.getElementById("projDeptSelect").addEventListener("change", syncDeptCodeInputs);
+document.getElementById("repMonth").addEventListener("change", renderReport);
+document.getElementById("repBadge").addEventListener("change", renderReport);
+document.getElementById("repRange").addEventListener("change", renderReport);
+
+document.getElementById("saveDeptCodesBtn").addEventListener("click", () => {
+  if (!canManageProjects()) return notify("Not allowed.");
+  const d = document.getElementById("projDeptSelect").value;
+  db.deptMeta[d] = { head: document.getElementById("deptHeadCodeInput").value.trim(), onCall: document.getElementById("deptOnCallCodeInput").value.trim() };
+  addAudit("DEPT_CODES", d, `Head:${db.deptMeta[d].head} OnCall:${db.deptMeta[d].onCall}`, d); saveDb(); renderDeptProjects(); notify(`Saved Head & On-Call codes for ${d}.`);
+});
+document.getElementById("addEmpBtn").addEventListener("click", () => {
+  if (!canManageEmployees()) return notify("Not allowed.");
+  const dept = document.getElementById("empDeptSelect").value, badge = document.getElementById("newEmpBadge").value.trim(), name = document.getElementById("newEmpName").value.trim(), role = document.getElementById("newEmpRole").value;
+  if (!badge || !name) return notify("Enter Batch/Badge No. and Name.");
+  const existing = db.users.find(u => u.badge === badge);
+  db.users = db.users.filter(u => u.badge !== badge);
+  db.users.push({ badge, name, dept, role, passHash: existing ? existing.passHash : "" });
+  addAudit("ADD_TRANSFER_EMP", badge, `${name} -> ${dept} (${role})`, dept); saveDb();
+  document.getElementById("newEmpBadge").value = ""; document.getElementById("newEmpName").value = "";
+  renderEmployees(); renderReport(); notify(`Batch ${badge} - ${name} saved in ${dept}.`);
+});
+document.getElementById("bulkEmpBtn").addEventListener("click", () => {
+  if (!canManageEmployees()) return notify("Not allowed.");
+  const dept = document.getElementById("empDeptSelect").value;
+  const lines = (document.getElementById("bulkEmpInput").value || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return notify("Enter at least one line: BatchNo, Name, Role, OptionalPassword");
+  let count = 0;
+  lines.forEach(line => {
+    const [b, n, r, p] = line.split(",").map(s => (s || "").trim());
+    if (b && n) {
+      const existing = db.users.find(u => u.badge === b);
+      const passHash = (p && p.length >= 4) ? simpleHash(p) : (existing ? existing.passHash : "");
+      db.users = db.users.filter(u => u.badge !== b); db.users.push({ badge: b, name: n, dept, role: r || "Employee", passHash }); count++;
+    }
+  });
+  addAudit("BULK_EMPLOYEES", dept, `${count} added`, dept); saveDb(); document.getElementById("bulkEmpInput").value = ""; renderEmployees(); renderReport(); notify(`${count} employees added.`);
+});
+document.getElementById("addMasterProjBtn").addEventListener("click", () => {
+  if (!canManageProjects()) return notify("Not allowed.");
+  const d = document.getElementById("projDeptSelect").value, code = document.getElementById("newProjCodeInput").value.trim(), name = document.getElementById("newProjNameInput").value.trim();
+  if (!code || !name) return notify("Enter both Project/Client Code and Name.");
+  db.deptProjects[d] = Array.from(new Set([...(db.deptProjects[d] || []), `${code} - ${name}`]));
+  addAudit("ADD_PROJECT", d, `${code} - ${name}`, d); saveDb(); document.getElementById("newProjCodeInput").value = ""; document.getElementById("newProjNameInput").value = ""; renderDeptProjects(); notify("Project added & sorted number-wise.");
+});
+document.getElementById("bulkProjBtn").addEventListener("click", () => {
+  if (!canManageProjects()) return notify("Not allowed.");
+  const d = document.getElementById("projDeptSelect").value, items = (document.getElementById("bulkProjInput").value || "").split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+  if (!items.length) return notify("Paste at least one project.");
+  db.deptProjects[d] = Array.from(new Set([...(db.deptProjects[d] || []), ...items]));
+  addAudit("BULK_PROJECTS", d, `${items.length} added`, d); saveDb(); document.getElementById("bulkProjInput").value = ""; renderDeptProjects(); notify("Projects uploaded & sorted number-wise.");
+});
+document.getElementById("clearDeptProjsBtn").addEventListener("click", () => {
+  if (!canManageProjects()) return notify("Not allowed.");
+  const d = document.getElementById("projDeptSelect").value; db.deptProjects[d] = []; addAudit("CLEAR_DEPT_PROJECTS", d, "Removed all projects in dept", d); saveDb(); renderDeptProjects(); notify(`All projects removed from ${d}.`);
+});
+document.getElementById("csvTriggerBtn").addEventListener("click", () => document.getElementById("csvFileInput").click());
+document.getElementById("csvFileInput").addEventListener("change", (e) => {
+  if (!canManageProjects()) return notify("Not allowed.");
+  const file = e.target.files && e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const d = document.getElementById("projDeptSelect").value, items = String(reader.result || "").split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean);
+    if (!items.length) return notify("Empty file.");
+    db.deptProjects[d] = Array.from(new Set([...(db.deptProjects[d] || []), ...items]));
+    addAudit("CSV_PROJECTS", d, `${items.length} from ${file.name}`, d); saveDb(); renderDeptProjects(); notify("CSV projects uploaded & sorted.");
+  };
+  reader.readAsText(file);
+});
+document.getElementById("saveAnalysisBtn").addEventListener("click", () => {
+  if (!canManageProjects() && session.role !== "Supervisor") return notify("Not allowed.");
+  db.analysisNotes[session.dept] = document.getElementById("analysisNoteInput").value; addAudit("ANALYSIS_NOTE", session.dept, "Updated", session.dept); saveDb(); notify("Saved.");
+});
+document.getElementById("saveRepNoteBtn").addEventListener("click", () => {
+  const k = `${document.getElementById("repBadge").value}_${document.getElementById("repMonth").value}`;
+  db.reportNotes[k] = document.getElementById("repCoordNote").value.trim(); saveDb(); renderReport(); notify("Saved.");
+});
+document.getElementById("printSingleBtn").addEventListener("click", () => {
+  const b = document.getElementById("repBadge").value, m = document.getElementById("repMonth").value, r = document.getElementById("repRange").value;
+  document.getElementById("printSheet").innerHTML = buildReportHtml(b, m, db.reportNotes[`${b}_${m}`] || "", r); window.print();
+});
+document.getElementById("exportWordSingleBtn").addEventListener("click", () => {
+  const b = document.getElementById("repBadge").value, m = document.getElementById("repMonth").value, r = document.getElementById("repRange").value;
+  downloadWord(`ESS_DTR_${b}_${m}_${r}.doc`, buildReportHtml(b, m, db.reportNotes[`${b}_${m}`] || "", r));
+});
+document.getElementById("exportWordQueueBtn").addEventListener("click", () => {
+  const rows = visibleLogs().map(l => `<tr><td>${l.date}</td><td>${l.dept}</td><td>${l.badge}</td><td>${l.wo || "-"}</td><td>${l.code || "N"}</td><td>${l.basicN}</td><td>${l.overtimeO}</td><td>${l.stage}</td></tr>`).join("");
+  downloadWord(`ESS_DTR_${session.dept}.doc`, `<h3>ESS DTR — ${session.dept}</h3><table><thead><tr><th>Date</th><th>Dept</th><th>Batch/Badge</th><th>Client/W/O</th><th>Code</th><th>N</th><th>O</th><th>Stage</th></tr></thead><tbody>${rows}</tbody></table>`);
+});
+document.getElementById("backupBtn").addEventListener("click", () => {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: "application/json" })); a.download = `ESS_DTR_BACKUP_${new Date().toISOString().slice(0, 10)}.json`; a.click();
+});
+document.getElementById("restoreTriggerBtn").addEventListener("click", () => document.getElementById("restoreFileInput").click());
+document.getElementById("restoreFileInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0]; if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      db = Object.assign(cloneDefault(), imported, { deptMeta: Object.assign(cloneDefault().deptMeta, (imported && imported.deptMeta) || {}), deptProjects: Object.assign(cloneDefault().deptProjects, (imported && imported.deptProjects) || {}) });
+      saveDb(); if (session) renderAll(); notify("Backup restored.");
+    } catch { notify("Invalid JSON file."); }
+  };
+  reader.readAsText(file);
+});
+document.querySelectorAll(".tab").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.add("hidden")); document.getElementById(btn.dataset.tab).classList.remove("hidden");
+}));
+</script>
+</body>
+</html>
